@@ -25,7 +25,7 @@ Cross-reference table to store relationship between `Hashtags` table and `Mement
 When memento's are created or updated, parse the description field for any instances of hashtags and update the `MememntoHashtags` table accordingly.
 
 **Rules for Hashtag Parsing**
-* Hashtags cannot start with a number
+* Must contain at least one alpha character
 * Hashtags cannot contain spaces or non-alphanumeric characters with the exception of underscore (allowed characters include upper- and lowercase letters, digits, and underscore)
 * Max length: 50
 * No min length
