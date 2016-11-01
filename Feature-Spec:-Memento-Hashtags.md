@@ -6,8 +6,6 @@ Hashtags (text prefixed with # and terminated with a non-alpha character) are us
 - [ ] Matching hashtags are suggested when typing a hashtag in the Memento description editor 
 - [ ] Hashtags are hyperlinked to the `/hashtag/{hashtag_without_pound_sign}`
 - [ ] Search is case-insensitive
-- [ ] Minimum length of hashtag? (not including `#`)
-- [ ] Don't search API for hashtag values until minimum length is reached (not including `#`)
 
 #Technical Specifications
 ##Database
@@ -53,3 +51,25 @@ The hashtag search route will return paged memento data (`MementoBadgesResponse`
 
 **Response Body:**  
 Return memento data as an enumerable of `MementoBadgesResponse` sorted by the Memento's date created in descending order.
+
+###Lookup Matching Hashtags
+Returns hashtags starting with the value received in the param. Compare the lower-case version of the search text with the lower-case text in the database.
+
+**Route:** `GET: /api/hashtag/?match={searchText}`
+
+**Querystring Parameters:** 
+* Search text - the text for which to return matching hashtags
+
+**Response Body:** 
+Return an enumerable of resulting hashtag matches with their case-formatting. Return the first 25 results sorted alphabetically.
+
+##UI
+###Memento Editor
+When creating a new Memento or editing the description of an existing Memento, users can add hashtags to the memento's description. When the user begins typing a hashtag (see below for hashtag rules), call the [Search Hashtag API Endpoint](#) to get a collection of know hashtags matching the supplied text. 
+
+[Here's a jQuery plugin](https://github.com/yuku-t/jquery-textcomplete) which seem well suited for the job. Along with the auto-complete functionality, the plugin [claims to be compatible](https://yuku-t.com/jquery-textcomplete/) with another called [jQuery.overlay](http://yuku-t.com/jquery-overlay/) to enable the hashtag to be highlighted within the editor controls.
+
+###Memento Details
+When displaying the Memento Details view, the hashtag values within the description will need to have hyperlinks injected. The Memento Details API response will include a member containing a dictionary of hashtags with the url to search for mementos with the same hashtag. Do a case-insensitive search on the key (hashtag) and replace with the linked value. 
+
+> NOTE: Use the actual text from the description as the link text so that the case-formatting is preserved.
