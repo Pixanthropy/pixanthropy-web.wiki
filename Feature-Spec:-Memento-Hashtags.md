@@ -65,7 +65,7 @@ Return an enumerable of resulting hashtag matches with their case-formatting. Re
 
 ##UI
 ###Memento Editor
-When creating a new Memento or editing the description of an existing Memento, users can add hashtags to the memento's description. When the user begins typing a hashtag (see below for hashtag rules), call the [Search Hashtag API Endpoint](#) to get a collection of know hashtags matching the supplied text. 
+When creating a new Memento or editing the description of an existing Memento, users can add hashtags to the memento's description. When the user begins typing a hashtag (see below for hashtag rules), call the [Search Hashtag API Endpoint](#search-hashtags) to get a collection of know hashtags matching the supplied text. 
 
 [Here's a jQuery plugin](https://github.com/yuku-t/jquery-textcomplete) which seem well suited for the job. Along with the auto-complete functionality, the plugin [claims to be compatible](https://yuku-t.com/jquery-textcomplete/) with another called [jQuery.overlay](http://yuku-t.com/jquery-overlay/) to enable the hashtag to be highlighted within the editor controls.
 
