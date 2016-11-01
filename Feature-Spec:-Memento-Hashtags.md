@@ -31,7 +31,7 @@ When memento's are created or updated, parse the description field for any insta
 * No min length
 
 ###Memento Details
-Add hyperlinks to the memento details return using the Hashtag route (`~/hashtag/{hashtag_value}`).
+Add hyperlinks to the memento details return using the Hashtag route (`~/hashtag/{hashtag_value}`). Parse the memento description so that hash tags are encapsulated with anchors tags `<a href="~/hashtag/{hashtag_value}">#{hashtag_value</a>`.
 
 ###Search Hashtags
 The hashtag search route will return paged memento data (`MementoBadgesResponse`) with mementos containing the hashtag value. Use the _last query timestamp_ to return new mementos with the next page.
