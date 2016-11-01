@@ -24,6 +24,12 @@ Cross-reference table to store relationship between `Hashtags` table and `Mement
 ###Create & Update Memento
 When memento's are created or updated, parse the description field for any instances of hashtags and update the `MememntoHashtags` table accordingly.
 
+**Rules for Hashtag Parsing**
+* Hashtags cannot start with a number
+* Hashtags cannot contain spaces or non-alphanumeric characters with the exception of underscore (allowed characters include upper- and lowercase letters, digits, and underscore)
+* Max length: 50
+* No min length
+
 ###Memento Details
 Add hyperlinks to the memento details return using the Hashtag route (`~/hashtag/{hashtag_value}`).
 
