@@ -22,26 +22,34 @@ Cross-reference table to store relationship between `Hashtags` table and `Mement
 
 ##API
 ###Create & Update Memento
-When memento's are created or updated, parse the description field for any instances of hashtags and update the `MememntoHashtags` table accordingly.
+When memento's are created or updated, parse the description field for any instances of hashtags and update the `Hashtags` and `MemementoHashtags` tables accordingly.
 
-**Rules for Hashtag Parsing**
+**Routes:**  
+  `POST: /api/mementos`  
+  `PUT: /api/mementos/{id}`  
+  
+**Rules for Hashtag Parsing:**  
 * Must contain at least one alpha character
 * Hashtags cannot contain spaces or non-alphanumeric characters with the exception of underscore (allowed characters include upper- and lowercase letters, digits, and underscore)
 * Max length: 50
 * No min length
-
+  
+  
 ###Memento Details
-Add hyperlinks to the memento details return using the Hashtag route (`~/hashtag/{hashtag_value}`). Parse the memento description so that hash tags are encapsulated with anchors tags `<a href="~/hashtag/{hashtag_value}">#{hashtag_value</a>`.
-
+**Route:** `GET: /api/mementos/{id}`  
+**Response Body:**  
+Memento Description property should be edited to replace instances of hashtags in the text with HTML hyperlinks as follows: `<a href="~/hashtag/{hashtag_value}">#{hashtag_value}</a>`.  
+  
+  
 ###Search Hashtags
-The hashtag search route will return paged memento data (`MementoBadgesResponse`) with mementos containing the hashtag value. Use the _last query timestamp_ to return new mementos with the next page.
+The hashtag search route will return paged memento data (`MementoBadgesResponse`) with mementos containing the hashtag value. Use the _last query timestamp_ to return new mementos with the next page.  
 
-**Route:** `/api/hashtag/{value}`
+**Route:** `GET: /api/hashtag/{value}`  
 
-**Querystring Parameters:** 
+**Querystring Parameters:**  
 * skip count
 * Page size
 * last query timestamp
 
-**Response Body:**
+**Response Body:**  
 Return memento data as an enumerable of `MementoBadgesResponse` sorted by the Memento's date created in descending order.
