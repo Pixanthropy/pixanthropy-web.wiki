@@ -38,7 +38,7 @@ When memento's are created or updated, parse the description field for any insta
 ###Memento Details
 **Route:** `GET: /api/mementos/{id}`  
 **Response Body:**  
-Memento Description property should be edited to replace instances of hashtags in the text with HTML hyperlinks as follows: `<a href="~/hashtag/{hashtag_value}">#{hashtag_value}</a>`.  
+Memento should include Dictionary property keying hyperlinks by hashtags as follows: `{ "#{hashtag_value}", "<a href="~/hashtag/{hashtag_value}">#{hashtag_value}</a>" }`.  
   
   
 ###Search Hashtags
