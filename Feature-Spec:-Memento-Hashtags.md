@@ -55,7 +55,7 @@ Return memento data as an enumerable of `MementoBadgesResponse` sorted by the Me
 ###Lookup Matching Hashtags
 Returns hashtags starting with the value received in the param. Compare the lower-case version of the search text with the lower-case text in the database.
 
-**Route:** `GET: /api/hashtag/?match={searchText}`
+**Route:** `GET: /api/hashtag?match={searchText}`
 
 **Querystring Parameters:** 
 * Search text - the text for which to return matching hashtags
